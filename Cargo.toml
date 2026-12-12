@@ -26,6 +26,7 @@ features = ["rust_crypto"]
 base64 = "0.22"
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0"
+sonic-rs = { version = "0.5.12", default-features = false, optional = true }
 signature = { version = "2.2.0", features = ["std"] }
 
 # For PEM decoding
@@ -66,6 +67,7 @@ criterion = { version = "0.8", default-features = false }
 
 [features]
 default = ["use_pem"]
+sonic-rs = ["dep:sonic-rs"]
 use_pem = ["pem", "simple_asn1"]
 rust_crypto = ["ed25519-dalek", "hmac", "p256", "p384", "rand", "rsa", "sha2"]
 aws_lc_rs = ["aws-lc-rs"]

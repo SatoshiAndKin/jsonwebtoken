@@ -216,7 +216,7 @@ impl Header {
     /// Converts an encoded part into the Header struct if possible
     pub(crate) fn from_encoded<T: AsRef<[u8]>>(encoded_part: T) -> Result<Self> {
         let decoded = b64_decode(encoded_part)?;
-        Ok(serde_json::from_slice(&decoded)?)
+        Ok(crate::serialization::from_slice(&decoded)?)
     }
 
     /// Decodes the X.509 certificate chain into ASN.1 DER format.

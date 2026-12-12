@@ -1,3 +1,4 @@
+use crate::serialization::JsonError;
 use std::error::Error as StdError;
 use std::fmt;
 use std::result;
@@ -80,7 +81,7 @@ pub enum ErrorKind {
     /// An error happened when decoding some base64 text
     Base64(base64::DecodeError),
     /// An error happened while serializing/deserializing JSON
-    Json(Arc<serde_json::Error>),
+    Json(Arc<JsonError>),
     /// Some of the text was invalid UTF-8
     Utf8(::std::string::FromUtf8Error),
     /// An error happened in a custom provider
@@ -160,8 +161,8 @@ impl From<base64::DecodeError> for Error {
     }
 }
 
-impl From<serde_json::Error> for Error {
-    fn from(err: serde_json::Error) -> Error {
+impl From<JsonError> for Error {
+    fn from(err: JsonError) -> Error {
         new_error(ErrorKind::Json(Arc::new(err)))
     }
 }

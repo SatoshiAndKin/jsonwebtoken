@@ -502,8 +502,8 @@ impl Jwk {
                 EllipticCurve::P256 | EllipticCurve::P384 | EllipticCurve::P521 => {
                     format!(
                         r#"{{"crv":{},"kty":{},"x":"{}","y":"{}"}}"#,
-                        serde_json::to_string(&a.curve).unwrap(),
-                        serde_json::to_string(&a.key_type).unwrap(),
+                        crate::serialization::to_string(&a.curve).unwrap(),
+                        crate::serialization::to_string(&a.key_type).unwrap(),
                         a.x,
                         a.y,
                     )
@@ -514,7 +514,7 @@ impl Jwk {
                 format!(
                     r#"{{"e":"{}","kty":{},"n":"{}"}}"#,
                     a.e,
-                    serde_json::to_string(&a.key_type).unwrap(),
+                    crate::serialization::to_string(&a.key_type).unwrap(),
                     a.n,
                 )
             }
@@ -522,7 +522,7 @@ impl Jwk {
                 format!(
                     r#"{{"k":"{}","kty":{}}}"#,
                     a.value,
-                    serde_json::to_string(&a.key_type).unwrap()
+                    crate::serialization::to_string(&a.key_type).unwrap()
                 )
             }
             AlgorithmParameters::OctetKeyPair(a) => match a.curve {
@@ -532,8 +532,8 @@ impl Jwk {
                 EllipticCurve::Ed25519 => {
                     format!(
                         r#"{{"crv":{},"kty":{},"x":"{}"}}"#,
-                        serde_json::to_string(&a.curve).unwrap(),
-                        serde_json::to_string(&a.key_type).unwrap(),
+                        crate::serialization::to_string(&a.curve).unwrap(),
+                        crate::serialization::to_string(&a.key_type).unwrap(),
                         a.x,
                     )
                 }
